@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: var(--font-cairo), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Base styles are handled purely via Tailwind utility classes in layout.tsx body tag */
+
+/* Markdown Editor Tweaks for RTL/LTR & Tailwind Integration */
+.rtl-md-editor {
+  border-radius: 1rem;
+}
+
+/* --- STRICT PREMIUM EDITOR OVERRIDES --- */
+#premium-editor-container .w-md-editor-text-pre,
+#premium-editor-container .w-md-editor-text-input {
+  /* Writing side: Strict monospace to avoid jumping rendering layers from cursive Arabic overlaps */
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+  text-align: right !important;
+  direction: rtl !important;
+  padding: 15px !important;
+  margin: 0 !important;
+  caret-color: gold !important;
+  outline: none !important;
+}
+
+/* Ensure preview uses the readable aesthetic font */
+#premium-editor-container .wmde-markdown,
+#premium-editor-container .w-md-editor-preview-side {
+  font-family: var(--font-cairo), sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+  text-align: right !important;
+  direction: rtl !important;
+  padding: 15px !important;
+}
+
+/* Disable ALL Prose interference on the raw input box */
+#premium-editor-container textarea.prose,
+#premium-editor-container pre.prose {
+  all: unset !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Fix scrolling selection jumps / bottom deletion bugs */
+#premium-editor-container .w-md-editor {
+  height: auto !important;
+  min-height: 500px !important;
+}
+
+#premium-editor-container .w-md-editor-text {
+  min-height: 500px !important;
+  height: 100% !important;
+  overflow: auto !important;
+}
+
+#premium-editor-container * {
+  box-sizing: border-box !important;
+}
+
+.w-md-editor-toolbar {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  padding: 0.5rem 1rem !important;
+}
+
+.w-md-editor-toolbar li>button {
+  color: #cbd5e1 !important;
+  /* slate-300 */
+}
+
+.w-md-editor-toolbar li>button:hover {
+  color: #fbbf24 !important;
+  /* amber-400 */
+  background: rgba(251, 191, 36, 0.1) !important;
+}
+
+.w-md-editor-toolbar-divider {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
